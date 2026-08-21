@@ -1,0 +1,18 @@
+name: Simple SQL Audit
+description: Warn on dangerous SQL patterns added in a pull request diff.
+author: Dmytro Paduchak
+branding:
+  icon: database
+  color: red
+inputs:
+  github-token:
+    description: Token to read PR data and post sticky comments.
+    required: false
+    default: ${{ github.token }}
+  fail-on:
+    description: "none = report only; medium or high = fail when findings match."
+    required: false
+    default: none
+runs:
+  using: node20
+  main: dist/index.js
